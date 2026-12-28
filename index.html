@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Happiest Birthday Aryan..! — For Chintu</title>
+
+  <!-- Editorial & Technical Font Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS (design-to-production)
+       ========================================================================== */
+    :root {
+      /* Palette: Luxury Keepsake Dark Mode */
+      --bg-obsidian: #0d0d12;
+      --bg-elevated: #14141c;
+      --surface-glass: rgba(255, 255, 255, 0.04);
+      --surface-glass-hover: rgba(255, 255, 255, 0.07);
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(230, 194, 128, 0.28);
+
+      --accent-gold: #e6c280;
+      --accent-gold-soft: rgba(230, 194, 128, 0.14);
+      --accent-rose: #d9a59f;
+      --text-ivory: #f5f2eb;
+      --text-muted: #9a958d;
+      --text-dim: #6e6a63;
+
+      /* Mood Accent Tokens */
+      --mood-1: #e6b86a; /* Traditional — Warm Gold / Terracotta */
+      --mood-2: #b89aff; /* Fashion Fiesta — Electric Violet / Champagne */
+      --mood-3: #e89b60; /* Foodie — Warm Amber / Espresso */
+      --mood-4: #b9c4d4; /* Formal — Crisp Silver / Slate */
+      --mood-5: #5fd1b3; /* The Wildcard — Emerald / Teal */
+
+      /* Typography */
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+      /* Radii & Spacing (8pt rhythm) */
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(230, 194, 128, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(217, 165, 159, 0.08) 0%, transparent 40%),
+        var(--bg-obsidian);
+      line-height: 1.6;
+    }
+
+    /* Accessible Focus States */
+    :focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 3px;
+    }
+
+    /* Subtle Ambient Architectural Grid (antigravity-design-expert) */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+    }
+
+    /* Soft Floating Glow Orbs */
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      will-change: transform;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+    .glow-orb.orb-1 {
+      width: 280px;
+      height: 280px;
+      background: rgba(230, 194, 128, 0.22);
+      top: -60px;
+      left: -80px;
+    }
+    .glow-orb.orb-2 {
+      width: 260px;
+      height: 260px;
+      background: rgba(217, 165, 159, 0.16);
+      top: 42vh;
+      right: -100px;
+      animation-delay: -6s;
+    }
+    .glow-orb.orb-3 {
+      width: 240px;
+      height: 240px;
+      background: rgba(95, 209, 179, 0.1);
+      bottom: 8vh;
+      left: -60px;
+      animation-delay: -11s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(24px, -28px, 0) scale(1.08); }
+    }
+
+    /* Balloon & Confetti Overlay Layers */
+    #balloon-layer,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    /* Balloon Element Styling */
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      width: var(--b-size, 58px);
+      height: calc(var(--b-size, 58px) * 1.24);
+      border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
+      background: var(--b-bg);
+      box-shadow:
+        inset -8px -12px 22px rgba(0, 0, 0, 0.28),
+        inset 6px 8px 16px rgba(255, 255, 255, 0.35),
+        0 14px 32px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: balloonRise var(--b-dur, 7s) var(--ease-out-expo) var(--b-delay, 0s) forwards;
+    }
+    .balloon::before {
+      content: "";
+      position: absolute;
+      top: 14%;
+      left: 20%;
+      width: 18%;
+      height: 26%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      transform: rotate(26deg);
+      filter: blur(1px);
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      width: 10px;
+      height: 8px;
+      transform: translateX(-50%);
+      background: var(--b-knot, rgba(230, 194, 128, 0.8));
+      clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+    }
+    .balloon-string {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 50%;
+      width: 1px;
+      height: 62px;
+      background: linear-gradient(to bottom, rgba(245, 242, 235, 0.45), transparent);
+      transform-origin: top center;
+      animation: stringSway 2.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes balloonRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-4deg) scale(0.9);
+      }
+      12% {
+        opacity: 0.92;
+      }
+      48% {
+        transform: translate3d(var(--b-sway, 18px), -60vh, 0) rotate(5deg) scale(1);
+      }
+      82% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--b-sway, 18px) * -0.7), -128vh, 0) rotate(-5deg) scale(1.03);
+      }
+    }
+
+    @keyframes stringSway {
+      0% { transform: translateX(-50%) rotate(-5deg); }
+      100% { transform: translateX(-50%) rotate(6deg); }
+    }
+
+    /* ==========================================================================
+       LAYOUT CONTAINER (Mobile-first 390px baseline)
+       ========================================================================== */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    @media (min-width: 768px) {
+      .page-shell {
+        max-width: 960px;
+        padding: 36px 28px 88px;
+      }
+    }
+
+    /* ==========================================================================
+       1. HERO ENTRANCE
+       ========================================================================== */
+    .hero {
+      text-align: center;
+      padding: 28px 0 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 10px var(--accent-gold);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.75); }
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.45rem, 11vw, 4.4rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--text-ivory);
+      margin-bottom: 16px;
+      max-width: 12ch;
+    }
+
+    .hero-title .gold-accent {
+      background: linear-gradient(135deg, #f7e3ba 0%, #e6c280 55%, #c79a52 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 3.8vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 34ch;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out-expo), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      border: 1px solid transparent;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ebd097 0%, #d9ae62 100%);
+      color: #16130d;
+      box-shadow: 0 8px 24px rgba(230, 194, 128, 0.22);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 12px 28px rgba(230, 194, 128, 0.34);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--surface-glass);
+      color: var(--text-ivory);
+      border-color: var(--border-hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-glass-hover);
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       2. LIVE REAL-TIME AGE COUNTER CARD
+       ========================================================================== */
+    .age-section {
+      margin: 12px 0 64px;
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 26px 20px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.35s ease;
+    }
+
+    .age-card {
+      text-align: center;
+    }
+
+    .age-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(230, 194, 128, 0.35), transparent 45%, rgba(217, 165, 159, 0.25));
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 18px;
+    }
+
+    .age-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .age-grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 72%;
+      margin: 0 auto 18px;
+    }
+
+    @media (min-width: 640px) {
+      .age-grid-wrap {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .age-grid,
+      .age-grid-bottom {
+        display: contents;
+      }
+    }
+
+    .age-unit {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 14px 8px;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .age-unit {
+        flex: 1;
+        padding: 18px 10px;
+      }
+    }
+
+    .age-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.55rem, 6vw, 2.25rem);
+      font-weight: 600;
+      color: var(--text-ivory);
+      line-height: 1.1;
+      display: block;
+    }
+
+    .age-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .seconds-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--border-gold);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      margin-bottom: 16px;
+    }
+
+    .age-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 32ch;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       3. THE 5 MOODS GALLERY
+       ========================================================================== */
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .gallery-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 7vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-ivory);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .gallery-subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .moods-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .moods-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+      /* 5th card spans gracefully across desktop for asymmetric editorial balance */
+      .mood-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 560px;
+        width: 100%;
+        justify-self: center;
+      }
+    }
+
+    .mood-card {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .mood-card:hover {
+      border-color: color-mix(in srgb, var(--card-accent, var(--accent-gold)) 45%, transparent);
+    }
+
+    .mood-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 12px;
+    }
+
+    .mood-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--accent-gold));
+    }
+
+    .mood-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--card-accent, var(--accent-gold));
+      box-shadow: 0 0 12px var(--card-accent, var(--accent-gold));
+    }
+
+    .mood-tag {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+
+    /* Aspect-[4/5] Photo Container with Elegant Fallback */
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--card-accent) 26%, transparent) 0%, transparent 60%),
+        linear-gradient(160deg, #1b1b24 0%, #101016 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    /* Match the 4:3 landscape ratio of cool-banna.jpeg */
+    .mood-card:last-child .photo-frame {
+      aspect-ratio: 4 / 3;
+    }
+
+    .mood-card:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+
+    /* Shown automatically when real photo file isn't added yet */
+    .photo-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 12px;
+    }
+
+    .placeholder-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid color-mix(in srgb, var(--card-accent) 40%, transparent);
+    }
+
+    .placeholder-label {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--text-ivory);
+    }
+
+    .placeholder-hint {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mood-copy {
+      padding: 18px 6px 6px;
+    }
+
+    .mood-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--text-ivory);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .mood-caption {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       4. CLOSING CARD & FOOTER
+       ========================================================================== */
+    .closing-section {
+      margin-top: 64px;
+    }
+
+    .closing-card {
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .closing-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 6vw, 2.3rem);
+      font-weight: 600;
+      color: var(--text-ivory);
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .closing-sub {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 34ch;
+      margin: 0 auto 24px;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 32px 0 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL ANIMATIONS (GPU transform/opacity only)
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 0.8s var(--ease-out-expo),
+        transform 0.25s var(--ease-out-expo),
+        border-color 0.35s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="glow-orb orb-1" aria-hidden="true"></div>
+  <div class="glow-orb orb-2" aria-hidden="true"></div>
+  <div class="glow-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Interactive Balloon & Confetti Layers -->
+  <div id="balloon-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <!-- ================================================================
+         1. WEBSITE ENTRANCE & HERO
+         ================================================================ -->
+    <header class="hero">
+      <div class="pill-badge reveal is-visible">
+        <span class="pill-dot" aria-hidden="true"></span>
+        FOR CHINTU • EST. DEC 29, 2006
+      </div>
+
+      <h1 class="hero-title reveal is-visible">
+        Happiest Birthday <span class="gold-accent">Aryan..!</span>
+      </h1>
+
+      <p class="hero-subtitle reveal is-visible">
+        Turning 20 — and somehow still the funniest guy in the room.
+      </p>
+
+      <div class="hero-actions reveal is-visible">
+        <button type="button" class="btn-pill btn-primary" id="replay-balloons-btn">
+          <span>🎈</span> Replay Balloons
+        </button>
+        <button type="button" class="btn-pill btn-ghost" id="confetti-btn">
+          <span>✨</span> Burst Confetti
+        </button>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         2. REAL-TIME LIVE AGE COUNTER
+         ================================================================ -->
+    <section class="age-section reveal" aria-labelledby="age-heading">
+      <div class="glass-card age-card tilt-card">
+        <p class="section-eyebrow" id="age-heading">You're currently...</p>
+
+        <div class="age-grid-wrap">
+          <div class="age-grid">
+            <div class="age-unit">
+              <span class="age-value" id="age-years">00</span>
+              <span class="age-label">Years</span>
+            </div>
+            <div class="age-unit">
+              <span class="age-value" id="age-months">00</span>
+              <span class="age-label">Months</span>
+            </div>
+            <div class="age-unit">
+              <span class="age-value" id="age-days">00</span>
+              <span class="age-label">Days</span>
+            </div>
+          </div>
+
+          <div class="age-grid-bottom">
+            <div class="age-unit">
+              <span class="age-value" id="age-hours">00</span>
+              <span class="age-label">Hours</span>
+            </div>
+            <div class="age-unit">
+              <span class="age-value" id="age-minutes">00</span>
+              <span class="age-label">Minutes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="seconds-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="age-seconds">00</span> seconds ticking live
+        </div>
+
+        <p class="age-caption">
+          ...years of chaos, loyalty, and unforgettable memories.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. THE 5 MOODS OF ARYAN (SPATIAL PHOTO GALLERY)
+         ================================================================ -->
+    <section aria-labelledby="gallery-heading">
+      <div class="gallery-header reveal">
+        <h2 class="gallery-title" id="gallery-heading">Five Moods. One Chintu.</h2>
+        <p class="gallery-subtitle">Scroll through the eras.</p>
+      </div>
+
+      <div class="moods-list">
+        <!-- MOOD 01: TRADITIONAL -->
+        <article class="glass-card mood-card tilt-card reveal" style="--card-accent: var(--mood-1);">
+          <div class="mood-meta">
+            <span class="mood-badge">
+              <span class="mood-badge-dot" aria-hidden="true"></span>
+              01 — Traditional
+            </span>
+            <span class="mood-tag">ERA I</span>
+          </div>
+          <div class="photo-frame">
+            <div class="photo-placeholder" aria-hidden="true">
+              <div class="placeholder-icon">👑</div>
+              <span class="placeholder-label">Traditional</span>
+              <span class="placeholder-hint">traditional.jpeg</span>
+            </div>
+            <img
+              src="traditional.jpeg"
+              alt="Aryan in traditional attire"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="mood-copy">
+            <h3 class="mood-title">Royal Energy</h3>
+            <p class="mood-caption">
+              Dressing up like a royal, acting like he owns the wedding mandap. Somehow pulls it off effortlessly.
+            </p>
+          </div>
+        </article>
+
+        <!-- MOOD 02: FASHION FIESTA -->
+        <article class="glass-card mood-card tilt-card reveal" style="--card-accent: var(--mood-2);">
+          <div class="mood-meta">
+            <span class="mood-badge">
+              <span class="mood-badge-dot" aria-hidden="true"></span>
+              02 — Fashion Fiesta
+            </span>
+            <span class="mood-tag">ERA II</span>
+          </div>
+          <div class="photo-frame">
+            <div class="photo-placeholder" aria-hidden="true">
+              <div class="placeholder-icon">🕶️</div>
+              <span class="placeholder-label">Fashion Fiesta</span>
+              <span class="placeholder-hint">resort-2.jpeg</span>
+            </div>
+            <img
+              src="resort-2.jpeg"
+              alt="Aryan serving fashion fiesta looks"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="mood-copy">
+            <h3 class="mood-title">Off-Duty Icon</h3>
+            <p class="mood-caption">
+              Main character energy unlocked. No runway needed—every street is his ramp.
+            </p>
+          </div>
+        </article>
+
+        <!-- MOOD 03: FOODIE -->
+        <article class="glass-card mood-card tilt-card reveal" style="--card-accent: var(--mood-3);">
+          <div class="mood-meta">
+            <span class="mood-badge">
+              <span class="mood-badge-dot" aria-hidden="true"></span>
+              03 — Foodie
+            </span>
+            <span class="mood-tag">ERA III</span>
+          </div>
+          <div class="photo-frame">
+            <div class="photo-placeholder" aria-hidden="true">
+              <div class="placeholder-icon">🍕</div>
+              <span class="placeholder-label">Foodie</span>
+              <span class="placeholder-hint">foodie-bc.jpeg</span>
+            </div>
+            <img
+              src="foodie-bc.jpeg"
+              alt="Aryan enjoying his favorite food"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="mood-copy">
+            <h3 class="mood-title">Always Hungry</h3>
+            <p class="mood-caption">
+              The only person who plans the next meal while still finishing the current one. True passion.
+            </p>
+          </div>
+        </article>
+
+        <!-- MOOD 04: FORMAL -->
+        <article class="glass-card mood-card tilt-card reveal" style="--card-accent: var(--mood-4);">
+          <div class="mood-meta">
+            <span class="mood-badge">
+              <span class="mood-badge-dot" aria-hidden="true"></span>
+              04 — Formal
+            </span>
+            <span class="mood-tag">ERA IV</span>
+          </div>
+          <div class="photo-frame">
+            <div class="photo-placeholder" aria-hidden="true">
+              <div class="placeholder-icon">🥂</div>
+              <span class="placeholder-label">Formal</span>
+              <span class="placeholder-hint">ohh-yeah.jpeg</span>
+            </div>
+            <img
+              src="ohh-yeah.jpeg"
+              alt="Aryan dressed sharp in formal wear"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="mood-copy">
+            <h3 class="mood-title">Sharp &amp; Unserious</h3>
+            <p class="mood-caption">
+              Suit on, smile sharp, looking like a CEO—two minutes away from cracking a terrible joke.
+            </p>
+          </div>
+        </article>
+
+        <!-- MOOD 05: THE WILDCARD -->
+        <article class="glass-card mood-card tilt-card reveal" style="--card-accent: var(--mood-5);">
+          <div class="mood-meta">
+            <span class="mood-badge">
+              <span class="mood-badge-dot" aria-hidden="true"></span>
+              05 — The Wildcard
+            </span>
+            <span class="mood-tag">ERA V</span>
+          </div>
+          <div class="photo-frame">
+            <div class="photo-placeholder" aria-hidden="true">
+              <div class="placeholder-icon">⚡</div>
+              <span class="placeholder-label">The Wildcard</span>
+              <span class="placeholder-hint">cool-banna.jpeg</span>
+            </div>
+            <img
+              src="cool-banna.jpeg"
+              alt="Aryan in his wildcard candid mood"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="mood-copy">
+            <h3 class="mood-title">Pure Chintu</h3>
+            <p class="mood-caption">
+              Unfiltered, unpredictable, and always the best part of any plan. Never change, Chintu.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. MINIMAL CLOSING FOOTER
+         ================================================================ -->
+    <section class="closing-section reveal">
+      <div class="glass-card closing-card">
+        <h2 class="closing-heading">Here's to your 20s, Aryan. Stay iconic.</h2>
+        <p class="closing-sub">
+          May this new decade bring bigger wins, better food, louder laughs, and zero stress.
+        </p>
+        <button type="button" class="btn-pill btn-primary" id="celebrate-footer-btn">
+          <span>🎉</span> Tap to Celebrate
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Made for Chintu • 29 Dec 2026
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ------------------------------------------------------------------
+         1. REAL-TIME LIVE AGE COUNTER (Born Dec 29, 2006, 00:00:00 local)
+         ------------------------------------------------------------------ */
+      const birthDate = new Date(2006, 11, 29, 0, 0, 0); // Month is 0-indexed (11 = December)
+
+      const elYears = document.getElementById("age-years");
+      const elMonths = document.getElementById("age-months");
+      const elDays = document.getElementById("age-days");
+      const elHours = document.getElementById("age-hours");
+      const elMinutes = document.getElementById("age-minutes");
+      const elSeconds = document.getElementById("age-seconds");
+
+      const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+
+      function updateAge() {
+        const now = new Date();
+        let years = now.getFullYear() - birthDate.getFullYear();
+        let months = now.getMonth() - birthDate.getMonth();
+        let days = now.getDate() - birthDate.getDate();
+        let hours = now.getHours() - birthDate.getHours();
+        let minutes = now.getMinutes() - birthDate.getMinutes();
+        let seconds = now.getSeconds() - birthDate.getSeconds();
+
+        if (seconds < 0) {
+          seconds += 60;
+          minutes -= 1;
+        }
+        if (minutes < 0) {
+          minutes += 60;
+          hours -= 1;
+        }
+        if (hours < 0) {
+          hours += 24;
+          days -= 1;
+        }
+        if (days < 0) {
+          // Days in previous month
+          const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+          days += prevMonthLastDay;
+          months -= 1;
+        }
+        if (months < 0) {
+          months += 12;
+          years -= 1;
+        }
+
+        elYears.textContent = pad(years);
+        elMonths.textContent = pad(months);
+        elDays.textContent = pad(days);
+        elHours.textContent = pad(hours);
+        elMinutes.textContent = pad(minutes);
+        elSeconds.textContent = pad(seconds);
+      }
+
+      updateAge();
+      setInterval(updateAge, 1000);
+
+      /* ------------------------------------------------------------------
+         2. TRANSLUCENT BALLOON ENTRANCE ANIMATION
+         ------------------------------------------------------------------ */
+      const balloonLayer = document.getElementById("balloon-layer");
+      const balloonPalettes = [
+        { bg: "radial-gradient(circle at 35% 30%, rgba(255,244,218,0.92), rgba(230,194,128,0.72))", knot: "rgba(230,194,128,0.85)" },
+        { bg: "radial-gradient(circle at 35% 30%, rgba(255,252,245,0.9), rgba(226,219,205,0.68))", knot: "rgba(226,219,205,0.8)" },
+        { bg: "radial-gradient(circle at 35% 30%, rgba(248,218,212,0.9), rgba(217,165,159,0.7))", knot: "rgba(217,165,159,0.85)" },
+      ];
+
+      function launchBalloons(count = 14) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        for (let i = 0; i < count; i++) {
+          const balloon = document.createElement("div");
+          balloon.className = "balloon";
+
+          const palette = balloonPalettes[i % balloonPalettes.length];
+          const left = 5 + Math.random() * 88; // Keep comfortably inside viewport
+          const size = 44 + Math.random() * 28;
+          const duration = 5.6 + Math.random() * 3.4;
+          const delay = i * 0.16 + Math.random() * 0.25;
+          const sway = (Math.random() - 0.5) * 68;
+
+          balloon.style.left = `${left}%`;
+          balloon.style.setProperty("--b-size", `${size}px`);
+          balloon.style.setProperty("--b-bg", palette.bg);
+          balloon.style.setProperty("--b-knot", palette.knot);
+          balloon.style.setProperty("--b-dur", `${duration}s`);
+          balloon.style.setProperty("--b-delay", `${delay}s`);
+          balloon.style.setProperty("--b-sway", `${sway}px`);
+
+          const string = document.createElement("div");
+          string.className = "balloon-string";
+          balloon.appendChild(string);
+
+          balloonLayer.appendChild(balloon);
+
+          // Clean up DOM node after animation finishes
+          setTimeout(() => {
+            balloon.remove();
+          }, (duration + delay + 0.4) * 1000);
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         3. SUBTLE CANVAS CONFETTI BURST
+         ------------------------------------------------------------------ */
+      const confettiCanvas = document.getElementById("confetti-canvas");
+      const ctx = confettiCanvas.getContext("2d");
+      let particles = [];
+      let confettiRaf = null;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = Math.floor(window.innerWidth * dpr);
+        confettiCanvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function burstConfetti(originX = window.innerWidth / 2, originY = window.innerHeight * 0.35) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const colors = ["#e6c280", "#f5f2eb", "#d9a59f", "#b89aff", "#5fd1b3"];
+        for (let i = 0; i < 65; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 8;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 4.5,
+            size: 4 + Math.random() * 5,
+            color: colors[i % colors.length],
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 10,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.012,
+          });
+        }
+        if (!confettiRaf) animateConfetti();
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        particles = particles.filter((p) => p.alpha > 0.02);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.16; // Gentle gravity
+          p.vx *= 0.99;
+          p.rotation += p.vRot;
+          p.alpha -= p.decay;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          confettiRaf = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          confettiRaf = null;
+        }
+      }
+
+      /* Button Listeners */
+      document.getElementById("replay-balloons-btn").addEventListener("click", () => {
+        launchBalloons(14);
+      });
+
+      document.getElementById("confetti-btn").addEventListener("click", (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        burstConfetti(rect.left + rect.width / 2, rect.top);
+      });
+
+      document.getElementById("celebrate-footer-btn").addEventListener("click", (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        launchBalloons(16);
+        burstConfetti(rect.left + rect.width / 2, rect.top);
+      });
+
+      /* ------------------------------------------------------------------
+         4. STAGGERED SCROLL REVEAL (IntersectionObserver)
+         ------------------------------------------------------------------ */
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      /* ------------------------------------------------------------------
+         5. GENTLE 3D SPATIAL TILT ON CARDS (Desktop Pointer)
+         ------------------------------------------------------------------ */
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll(".tilt-card").forEach((card) => {
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        });
+      }
+
+      /* Launch Entrance Balloons on Load */
+      window.addEventListener("load", () => {
+        launchBalloons(14);
+      });
+    })();
+  </script>
+</body>
+</html>
